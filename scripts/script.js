@@ -1,17 +1,5 @@
 const BASE_URL = 'https://jsonplaceholder.typicode.com';
 
-// Приложение должно загружать задачи (todos) и пользователей (users) с JSONPlaceholder, объединять эти данные и предоставлять богатый
-// интерфейс для управления и просмотра.
-
-// Сделать параллельные запросы (используя Promise.all) к:
-
-// /todos (список задач)
-// /users (список пользователей)
-
-// Объединение данных:
-// Создать новый массив задач. Каждый элемент этого массива должен быть объектом, который включает в себя все свойства
-// задачи (todoId, title, completed) и объект пользователя (userId, name, email), которому эта задача принадлежит.
-
 async function getUsers() {
   try {
     const response = await fetch(`${BASE_URL}/users`, { method: 'GET' });
@@ -35,24 +23,23 @@ async function getTodos() {
 }
 
 async function getData() {
-  const users = await getUsers();
-  const tasks = await getTodos();
-  const tasksOfUsers = users.map((user) => {
-    const newArr = [];
-    tasks.forEach((task) => {
-      if (task.userId === user.id) {
-        newArr.push({
-          todoId: task.id,
-          title: task.title,
-          completed: task.completed,
-          userId: user.id,
-          name: user.name,
-          email: user.email,
+  const allUsersAndTodos = await Promise.all([getUsers(), getTodos()]);
+  const tasksOfUsers = [];
+  // console.log(allUsersAndTodos);
+  for (let i = 0; i < allUsersAndTodos[0].length; i++) {
+    for (let j = 0; j < allUsersAndTodos[1].length; j++) {
+      if (allUsersAndTodos[1][j].userId === allUsersAndTodos[0][i].id) {
+        tasksOfUsers.push({
+          todoId: allUsersAndTodos[1][j].id,
+          title: allUsersAndTodos[1][j].title,
+          completed: allUsersAndTodos[1][j].completed,
+          userId: allUsersAndTodos[0][i].id,
+          name: allUsersAndTodos[0][i].name,
+          email: allUsersAndTodos[0][i].email,
         });
       }
-    });
-    return newArr;
-  });
+    }
+  }
   console.log(tasksOfUsers);
 }
 
