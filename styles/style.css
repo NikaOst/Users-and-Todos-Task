@@ -1,0 +1,85 @@
+#cardsContainer {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.card {
+  padding: 10px;
+}
+
+.card h1,
+.card p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.backgroundCompleatedTask {
+  background-color: aquamarine;
+}
+
+#filterData {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+#filterData input[type='radio'] {
+  display: none;
+}
+
+#filterData label {
+  width: 100%;
+  display: flex;
+  border: 1px solid #79747e;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0;
+}
+
+#filterData > label:first-child {
+  border-radius: 100px 0 0 100px;
+}
+
+#filterData > label:last-child {
+  border-radius: 0 100px 100px 0;
+}
+
+#filterData span {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  line-height: 20px;
+}
+
+#filterData i {
+  display: none;
+}
+
+#filterData label:has(input[type='radio']:checked) {
+  background-color: #e8def8;
+}
+
+#filterData label:has(input[type='radio']:checked) i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.searchContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgb(229, 226, 232);
+  border-radius: 28px;
+  padding: 12px 20px;
+}
+
+.searchContainer input {
+  border: none;
+  outline: none;
+  background-color: transparent;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  line-height: 24px;
+  font-weight: 400;
+}

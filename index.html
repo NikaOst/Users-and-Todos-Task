@@ -8,7 +8,40 @@
     <link rel="stylesheet" href="./styles/style.css" />
   </head>
   <body>
-    <div class="heading"><p>Text</p></div>
+    <div class="searchContainer">
+      <input id="searchInput" type="search" placeholder="Поиск..." />
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+    <form id="filterForm">
+      <div id="filterData">
+        <label>
+          <i class="fa-solid fa-check"></i>
+          <input type="radio" name="filter" value="all" />
+          <span>All tasks</span>
+        </label>
+        <label>
+          <i class="fa-solid fa-check"></i>
+          <input type="radio" name="filter" value="active" />
+          <span>Active</span>
+        </label>
+        <label>
+          <i class="fa-solid fa-check"></i>
+          <input type="radio" name="filter" value="completed" />
+          <span>Completed</span>
+        </label>
+      </div>
+      <div>
+        <select name="listOfUser" id="usersList">
+          <!-- <option value=""></option> -->
+        </select>
+      </div>
+    </form>
+    <div id="cardsContainer"></div>
   </body>
   <script src="/scripts/script.js"></script>
 </html>
+
+<!-- Фильтр по статусу: Кнопки/селект "Все", "Выполненные", "Невыполненные".
+Фильтр по пользователю: Выпадающий список (<select>) с именами всех пользователей.
+Поиск: Поле ввода для поиска по заголовку задачи.
+Все фильтры должны работать совместно. -->
